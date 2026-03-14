@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRA AI RIDESHARE GLOBAL SUPER NETWORK</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<header>🌐 ULTRA AI RIDESHARE GLOBAL SUPER NETWORK</header>
+
+<nav>
+<button onclick="showScreen('global')" class="active">WORLD MAP</button>
+<button onclick="showScreen('driver')">DRIVER</button>
+<button onclick="showScreen('passenger')">PASSENGER</button>
+<button onclick="showScreen('admin')">ADMIN</button>
+</nav>
+
+<!-- WORLD MAP -->
+<section id="global" class="screen active">
+<div id="mapGlobal"></div>
+<div class="panel">
+<h3>Active Taxis</h3>
+<div id="taxiList"></div>
+</div>
+</section>
+
+<!-- DRIVER -->
+<section id="driver" class="screen">
+<div id="mapDriver"></div>
+<div class="panel">
+<div class="fare" id="fare">$0</div>
+KM <span id="distance">0</span> | MIN <span id="time">0</span>
+<button class="green" onclick="driverOnline()">GO ONLINE</button>
+<button onclick="startTrip()">START TRIP</button>
+<button class="red" onclick="endTrip()">END TRIP</button>
+<button onclick="shareTrip()">SHARE TRIP</button>
+<button onclick="sos()">SOS</button>
+</div>
+</section>
+
+<!-- PASSENGER -->
+<section id="passenger" class="screen">
+<div class="panel">
+<input id="pickup" placeholder="Pickup location">
+<input id="destination" placeholder="Destination">
+<button onclick="requestRide()">REQUEST TAXI</button>
+<div id="rideStatus"></div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="screen">
+<div class="panel">
+<h3>Pricing</h3>
+<label>Base fare</label>
+<input id="baseFare" value="5">
+<label>Price per km</label>
+<input id="kmFare" value="2">
+<label>Price per minute</label>
+<input id="minFare" value="0.5">
+<button onclick="savePricing()">Save pricing</button>
+</div>
+
+<div class="panel">
+<h3>Platform stats</h3>
+<div id="stats"></div>
+<h3>Trips</h3>
+<div id="trips"></div>
+</div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
